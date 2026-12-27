@@ -179,20 +179,36 @@ def chat(sys, msg):
 # ==================== LLM CLIENT ====================
 HF_API_KEY = os.getenv("HF_API_KEY")
 
+
 def query_llama(prompt):
-    r = requests.post(
+    if not HF_API_KEY:
+        return {"generated_text": "Error: HF_API_KEY is missing."}
+
+    response = requests.post(
         "https://router.huggingface.co/v1/chat/completions",
-        headers = {"Authorization": f"Bearer {HF_API_KEY}"},
+        headers={
+            "Authorization": f"Bearer {HF_API_KEY}",
+            "Content-Type": "application/json"
+        },
         json={
-            "model":"Qwen/Qwen2.5-Coder-7B-Instruct",
-            "messages":[{"role":"user","content":prompt}],
-            "temperature":0.1
+            "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.1
+        },
+        timeout=60
+    )
+
+    if response.status_code != 200:
+        return {
+            "generated_text": f"API Error {response.status_code}: {response.text}"
         }
-    ).json()
-    try:
-        return {"generated_text": r["choices"][0]["message"]["content"]}
-    except:
-        return {"generated_text": "Model error."}
+
+    data = response.json()
+
+    return {
+        "generated_text": data["choices"][0]["message"]["content"]
+    }
+
 
 # Your existing functions (assumed to be defined elsewhere)
 # create_token, init_chat, query_llama, init_rag, build_knowledge_base, chat
