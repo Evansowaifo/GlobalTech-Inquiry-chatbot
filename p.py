@@ -191,7 +191,7 @@ def query_llama(prompt):
             "Content-Type": "application/json"
         },
         json={
-            "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+            "model": "Qwen/Qwen3-8B",
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.1
         },
