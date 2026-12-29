@@ -1,10 +1,10 @@
 [theme]
 base = "light"
-primaryColor = "#0B6E69"
-backgroundColor = "#FAFCFC"
-secondaryBackgroundColor = "#EDF4F3"
-textColor = "#13272B"
-font = "Figtree:https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
+primaryColor = "#1D4ED8"
+backgroundColor = "#F5F7FC"
+secondaryBackgroundColor = "#E9EEFA"
+textColor = "#0A1633"
+font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus Jakarta Sans:wght@400;500;600;700&display=swap"
 baseRadius = "large"
 
 [client]
