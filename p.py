@@ -2,6 +2,7 @@
 import json
 import logging
 import os
+import random
 import threading
 import time
 from collections import deque
@@ -20,12 +21,24 @@ HISTORY = 8           # earlier messages sent to the model
 TOP_K = 5             # chunks per search
 SESSION_LIMIT = 12    # questions per minute, per visitor
 GLOBAL_LIMIT = 60     # questions per minute, whole app
-SUGGESTIONS = [
-    "What courses do you offer?",
-    "How much is Python programming?",
-    "What is your cheapest course?",
-    "I want to talk to a person",
-]
+SUGGESTIONS = {  # one random question per category is shown
+    "Courses": ["What courses do you offer?",
+                "What cybersecurity courses are available?",
+                "Which networking courses do you have?",
+                "Do you teach data science and AI?"],
+    "Fees": ["How much are programming courses?",
+             "What is your cheapest course?",
+             "What do web development courses cost?",
+             "Do courses come with a discount or free laptop?"],
+    "About GlobalTech": ["Is GlobalTech a registered company?",
+                         "Who founded GlobalTech?",
+                         "What services do you offer besides training?",
+                         "Which certifications do your courses prepare me for?"],
+    "Getting started": ["I'm a beginner. Where should I start?",
+                        "Can foreign students apply?",
+                        "Can I hire a developer from GlobalTech?",
+                        "I want to talk to a person"],
+}
 SYSTEM_PROMPT = """You are KIBA, the assistant for GlobalTech, an IT training and services company.
 
 Rules:
@@ -173,6 +186,7 @@ def pick(text):
 def reset():
     st.session_state.messages = []
     st.session_state.pending = None
+    st.session_state.pop("suggested", None)  # pick fresh questions
 
 
 st.session_state.setdefault("messages", [])
@@ -203,9 +217,12 @@ for n, message in enumerate(st.session_state.messages):
 if not st.session_state.messages and not question:
     st.markdown("## What would you like to learn?")
     st.write("Ask me about GlobalTech courses, fees and services.")
-    for column, pair in zip(st.columns(2), (SUGGESTIONS[:2], SUGGESTIONS[2:])):
-        for text in pair:
-            column.button(text, on_click=pick, args=(text,), width="stretch")
+    if "suggested" not in st.session_state:  # new on every refresh
+        picks = [random.choice(options) for options in SUGGESTIONS.values()]
+        st.session_state.suggested = random.sample(picks, len(picks))
+    columns = st.columns(2)
+    for n, text in enumerate(st.session_state.suggested):
+        columns[n % 2].button(text, on_click=pick, args=(text,), width="stretch")
 
 if question:
     history = [m for m in st.session_state.messages if not m.get("error")]
