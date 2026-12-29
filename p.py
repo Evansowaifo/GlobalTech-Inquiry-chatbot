@@ -15,10 +15,10 @@ from sentence_transformers import SentenceTransformer
 
 MODEL = "@cf/zai-org/glm-4.7-flash"
 CHUNKS_FILE = Path(__file__).with_name("chunks.json")
-PHONE = "+2349051434437"
+PHONE = "+2349051434437 or +2348023087440"
 MAX_CHARS = 1500      # per question
 HISTORY = 8           # earlier messages sent to the model
-TOP_K = 5             # chunks per search
+TOP_K = 7             # chunks per search
 SESSION_LIMIT = 12    # questions per minute, per visitor
 GLOBAL_LIMIT = 60     # questions per minute, whole app
 SUGGESTIONS = {  # one random question per category is shown
@@ -44,6 +44,7 @@ SYSTEM_PROMPT = """You are KIBA, the assistant for GlobalTech, an IT training an
 Rules:
 - For anything about GlobalTech, use only the knowledge base below. Never guess prices, durations, dates, addresses or policies.
 - If a GlobalTech detail is not there, reply politely, for example: "I'm sorry, I don't have that detail yet. Our team will be happy to help you on {phone}."
+- When a duration is marked estimated, say it is an estimate and that management can confirm it.
 - A price range for a category is not the price of one course. Say clearly that it is the category range.
 - Focus mainly on GlobalTech. You may briefly answer general IT or tech questions, then link to a relevant GlobalTech course only if the knowledge base lists one.
 - For topics unrelated to GlobalTech or technology, such as sports or politics, do not answer. Say politely: "I'm sorry, I can only help with GlobalTech and related tech questions. Is there a course or service I can tell you about?"
