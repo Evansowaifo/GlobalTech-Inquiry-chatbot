@@ -16,7 +16,6 @@ from sentence_transformers import SentenceTransformer
 MODEL = "@cf/zai-org/glm-4.7-flash"
 CHUNKS_FILE = Path(__file__).with_name("chunks.json")
 PHONE = "+2349051434437 or +2348023087440"
-WHATSAPP = "https://wa.me/2348023087440"
 MAX_CHARS = 1500      # per question
 HISTORY = 8           # earlier messages sent to the model
 TOP_K = 7             # chunks per search
@@ -64,29 +63,25 @@ log = logging.getLogger("kiba")
 st.set_page_config(page_title="KIBA | GlobalTech", page_icon="💬", layout="centered")
 st.markdown("""<style>
 [data-testid="stHeader"] {background: transparent;}
-.stApp {background: #F5F7FC;}
-.block-container {max-width: 44rem; padding-top: 3.5rem;}
-.head {display: flex; gap: .9rem; align-items: center; color: #fff; padding: 1.1rem 1.3rem;
-    border-radius: 22px; background: linear-gradient(120deg, #0A1633, #1B2F7A);}
-.head .logo {font-size: 1.6rem; color: #FBBF24; background: #ffffff1a; border-radius: 14px;
-    width: 3rem; height: 3rem; display: grid; place-items: center;}
-.head b {font-size: 1.2rem; display: block;}
-.head small {color: #CBD5F5;}
-.head i {display: inline-block; width: .6rem; height: .6rem; border-radius: 50%;
+.stApp {background: linear-gradient(180deg, #EAF0FF 0, #FBFCFF 320px);}
+.block-container {max-width: 46rem; padding-top: 3.5rem;}
+.brand {font-size: 1.7rem; font-weight: 800; color: #0A1633; line-height: 1.2;}
+.brand span, .hero span {background: linear-gradient(90deg, #2563EB, #8B5CF6);
+    -webkit-background-clip: text; background-clip: text; color: transparent;}
+.sub {color: #56627A; font-size: .9rem; margin-bottom: .5rem;}
+.sub i {display: inline-block; width: .5rem; height: .5rem; border-radius: 50%;
     background: #22C55E; margin-right: .4rem;}
-[class*="st-key-bot"] [data-testid="stChatMessage"], [class*="st-key-user"] [data-testid="stChatMessage"] {
-    width: fit-content; max-width: 88%; padding: .75rem 1rem; border-radius: 4px 18px 18px 18px;
-    background: #fff; border: 1px solid #DCE3F5;}
-[class*="st-key-user"] [data-testid="stChatMessage"] {margin-left: auto; background: #1D4ED8;
-    border-color: #1D4ED8; border-radius: 18px 4px 18px 18px;}
-[class*="st-key-user"] [data-testid="stChatMessage"] p {color: #fff;}
+.hero {font-size: 2rem; font-weight: 800; color: #0A1633; line-height: 1.25; margin-top: 1.5rem;}
+[class*="st-key-user"] [data-testid="stChatMessage"] {
+    background: linear-gradient(120deg, #DCE7FF, #EBE4FF); border-radius: 18px 18px 4px 18px;
+    width: fit-content; max-width: 85%; margin-left: auto; padding: .7rem 1rem;}
 [class*="st-key-user"] [data-testid^="stChatMessageAvatar"] {display: none;}
-.st-key-chips button {border-radius: 999px; background: #fff; border: 1px solid #C7D2F0;
-    color: #0A1633; font-weight: 600;}
-.st-key-chips button:hover {border-color: #1D4ED8; color: #1D4ED8;}
-[data-testid="stChatInput"] > div {border-radius: 16px; background: #fff; border-color: #C7D2F0;}
-.note {text-align: center; font-size: .8rem; color: #64748B;}
-.note a {color: #1D4ED8; font-weight: 700; text-decoration: none;}
+[class*="st-key-bot"] [data-testid="stChatMessage"] {background: transparent; padding-left: 0;}
+[class*="st-key-bot"] [data-testid^="stChatMessageAvatar"] {
+    background: linear-gradient(135deg, #2563EB, #8B5CF6); color: #fff;}
+.stButton button {background: #fff; border: 1px solid #D5DEF5;}
+.stButton button:hover {border-color: #2563EB; color: #2563EB;
+    box-shadow: 0 4px 14px #2563EB22;}
 </style>""", unsafe_allow_html=True)
 
 
@@ -220,18 +215,14 @@ except Exception:
     st.error(f"KIBA can't start right now. Please call {PHONE}.")
     st.stop()
 
-st.markdown(
-    '<div class="head"><span class="logo">✳</span><div><b>KIBA, GlobalTech Assistant</b>'
-    '<small><i></i>Online · replies instantly</small></div></div>', unsafe_allow_html=True)
+title, action = st.columns([3, 1], vertical_alignment="center")
+title.markdown('<div class="brand"><span>KIBA</span></div>'
+               '<div class="sub"><i></i>GlobalTech Inquiry Bot, by Evans</div>',
+               unsafe_allow_html=True)
 if st.session_state.messages:
-    st.button("New chat", on_click=reset, type="tertiary", icon=":material/refresh:")
+    action.button("New chat", on_click=reset, width="stretch")
 
-with st.bottom:  # pinned to the bottom of the screen
-    typed = st.chat_input("Type your message…", max_chars=MAX_CHARS)
-    st.markdown(
-        f'<p class="note">AI assistant by Evans. For anything urgent, '
-        f'<a href="{WHATSAPP}" target="_blank">WhatsApp an adviser</a>.</p>',
-        unsafe_allow_html=True)
+typed = st.chat_input("Ask about courses, prices or services", max_chars=MAX_CHARS)
 question = (typed or st.session_state.pending or "").strip()
 st.session_state.pending = None
 
@@ -240,15 +231,15 @@ for n, message in enumerate(st.session_state.messages):
         st.markdown(message["content"])
 
 if not st.session_state.messages and not question:
-    with bubble("assistant", "welcome"):
-        st.markdown("Hi! 👋 I'm KIBA. I can help you pick a course, check prices and "
-                    "durations, or find a centre near you. What would you like to know?")
+    st.markdown('<div class="hero">What would you like to <span>learn?</span></div>',
+                unsafe_allow_html=True)
+    st.write("Ask me about GlobalTech courses, fees and services.")
     if "suggested" not in st.session_state:  # new on every refresh
         picks = [random.choice(options) for options in SUGGESTIONS.values()]
         st.session_state.suggested = random.sample(picks, len(picks))
-    with st.container(key="chips", horizontal=True):
-        for text in st.session_state.suggested:
-            st.button(text, on_click=pick, args=(text,))
+    columns = st.columns(2)
+    for n, text in enumerate(st.session_state.suggested):
+        columns[n % 2].button(text, on_click=pick, args=(text,), width="stretch")
 
 if question:
     history = [m for m in st.session_state.messages if not m.get("error")]
