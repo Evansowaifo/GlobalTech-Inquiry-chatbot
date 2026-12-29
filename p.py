@@ -96,7 +96,7 @@ BLOCKED = [
 ]
 
 
-def check_rate_limit(limit=2, per=60):
+def check_rate_limit(limit=20, per=60):
 
     now = time.time()
 
