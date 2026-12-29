@@ -281,13 +281,31 @@ User: {query}
 Assistant:
 """
 
-    return llm(prompt)["generated_text"]
-    
-    print("QUESTION:", question)
+    print("QUESTION:", query)
     print("RETRIEVED CONTEXT:", context)
-    print("API RESPONSE:", response.status_code)
-    print("API DATA:", response.text)
-    print("RAW RESPONSE:", raw_response)
+
+    try:
+        response = llm(prompt)
+
+        print("API RESPONSE:", response)
+
+        if not isinstance(response, dict):
+            print("INVALID API RESPONSE")
+            return "Sorry, I'm having trouble responding. Please try again."
+
+        raw_response = response.get("generated_text")
+
+        print("RAW RESPONSE:", raw_response)
+
+        if not raw_response:
+            print("EMPTY MODEL RESPONSE:", response)
+            return "Sorry, I couldn't generate a response. Please try again."
+
+        return raw_response.strip()
+
+    except Exception as e:
+        print("RAG ERROR:", str(e))
+        return "Sorry, I'm having trouble responding. Please try again."
 
 
 # ==================== CHAT SYSTEM ====================
