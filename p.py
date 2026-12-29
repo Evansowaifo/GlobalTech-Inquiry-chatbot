@@ -379,6 +379,7 @@ with st.form(key="chat_form", clear_on_submit=True):
         response_placeholder = st.empty()
         streamed_response = ""
 
+        raw_response = str(raw_response or "")
         for word in raw_response.split():
 
             streamed_response += word + " "
