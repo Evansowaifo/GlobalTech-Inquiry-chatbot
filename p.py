@@ -282,6 +282,12 @@ Assistant:
 """
 
     return llm(prompt)["generated_text"]
+    
+    print("QUESTION:", question)
+    print("RETRIEVED CONTEXT:", context)
+    print("API RESPONSE:", response.status_code)
+    print("API DATA:", response.text)
+    print("RAW RESPONSE:", raw_response)
 
 
 # ==================== CHAT SYSTEM ====================
