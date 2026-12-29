@@ -1,7 +1,5 @@
-streamlit
-requests
-faiss-cpu
-sentence-transformers>=3.0.0
-transformers
-torch
-numpy
+streamlit==1.69.0
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+numpy==2.6.0
+requests==2.34.2
