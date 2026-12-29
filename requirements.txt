@@ -1,6 +1,7 @@
 streamlit
 requests
 faiss-cpu
+sentence-transformers>=3.0.0
 transformers
 torch
 numpy
