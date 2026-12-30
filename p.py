@@ -86,6 +86,18 @@ st.markdown("""<style>
 </style>""", unsafe_allow_html=True)
 
 
+if st.context.theme.type == "dark":  # black-blue text on light surfaces
+    st.markdown("""<style>
+    .stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+    .stApp td, .stApp th, .stApp strong, .stApp button, .stApp textarea,
+    [data-testid="stCaptionContainer"] {color: #0A1633 !important;}
+    .stApp textarea::placeholder {color: #56627A !important;}
+    .stButton button, [data-testid="stChatInput"] > div,
+    [data-testid="stChatInput"] div[data-baseweb] {background: #fff !important;}
+    .stApp pre, .stApp code {background: #F3F6FF !important; color: #0A1633 !important;}
+    </style>""", unsafe_allow_html=True)
+
+
 def secret(name):
     try:
         value = st.secrets.get(name)
