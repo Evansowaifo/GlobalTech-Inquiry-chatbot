@@ -63,7 +63,8 @@ log = logging.getLogger("kiba")
 st.set_page_config(page_title="KIBA | GlobalTech", page_icon="💬", layout="centered")
 st.markdown("""<style>
 [data-testid="stHeader"] {background: transparent;}
-.stApp {background: linear-gradient(180deg, #EAF0FF 0, #FBFCFF 320px);}
+.stApp {background: linear-gradient(180deg, #CFDDFF 0, #E3ECFF 100%);}
+[data-testid="stBottom"] > div {background: #E3ECFF;}
 .block-container {max-width: 46rem; padding-top: 3.5rem;}
 .brand {font-size: 1.7rem; font-weight: 800; color: #0A1633; line-height: 1.2;}
 .brand span, .hero span {background: linear-gradient(90deg, #2563EB, #8B5CF6);

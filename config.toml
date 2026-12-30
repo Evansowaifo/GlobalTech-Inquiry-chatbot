@@ -1,8 +1,8 @@
 [theme]
 base = "light"
 primaryColor = "#1D4ED8"
-backgroundColor = "#F5F7FC"
-secondaryBackgroundColor = "#E9EEFA"
+backgroundColor = "#E3ECFF"
+secondaryBackgroundColor = "#F3F6FF"
 textColor = "#0A1633"
 font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus Jakarta Sans:wght@400;500;600;700&display=swap"
 baseRadius = "large"
